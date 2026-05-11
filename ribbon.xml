@@ -10,6 +10,10 @@
                     <button id="btnApiEvent" getLabel="OnGetLabel" onAction="OnAction" getEnabled="OnGetEnabled"  getImage="GetImage" getVisible="OnGetVisible" size="large"/>
                     <button id="btnWebNotify" label="给业务系统发通知" onAction="OnAction" enabled="true"  getImage="GetImage" getVisible="OnGetVisible" size="large"/>
 				</group>
+				<group id="btnTranslateGroup" label="翻译工具">
+					<button id="btnTranslateAll" label="翻译全部" onAction="OnAction" getEnabled="OnGetEnabled" getImage="GetImage" visible="true" size="large"/>
+					<button id="btnTranslateSelect" label="翻译选中" onAction="OnAction" getEnabled="OnGetEnabled" getImage="GetImage" visible="true" size="large"/>
+				</group>
             </tab>
         </tabs>
     </ribbon>

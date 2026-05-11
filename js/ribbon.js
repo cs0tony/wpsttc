@@ -4,7 +4,7 @@ function OnAddinLoad(ribbonUI){
     if (typeof (window.Application.ribbonUI) != "object"){
 		window.Application.ribbonUI = ribbonUI
     }
-    
+
     if (typeof (window.Application.Enum) != "object") { // 如果没有内置枚举值
         window.Application.Enum = WPS_Enum
     }
@@ -32,11 +32,11 @@ function OnAction(control) {
             {
                 let bFlag = window.Application.PluginStorage.getItem("EnableFlag")
                 window.Application.PluginStorage.setItem("EnableFlag", !bFlag)
-                
+
                 //通知wps刷新以下几个按饰的状态
                 window.Application.ribbonUI.InvalidateControl("btnIsEnbable")
-                window.Application.ribbonUI.InvalidateControl("btnShowDialog") 
-                window.Application.ribbonUI.InvalidateControl("btnShowTaskPane") 
+                window.Application.ribbonUI.InvalidateControl("btnShowDialog")
+                window.Application.ribbonUI.InvalidateControl("btnShowTaskPane")
                 //window.Application.ribbonUI.Invalidate(); 这行代码打开则是刷新所有的按钮状态
                 break
             }
@@ -69,7 +69,7 @@ function OnAction(control) {
                     window.Application.ApiEvent.RemoveApiEventListener('NewWorkbook', OnNewDocumentApiEvent)
                 }
 
-                window.Application.ribbonUI.InvalidateControl("btnApiEvent") 
+                window.Application.ribbonUI.InvalidateControl("btnApiEvent")
             }
             break
         case "btnWebNotify":
@@ -78,6 +78,12 @@ function OnAction(control) {
                 let timeStr = currentTime.getHours() + ':' + currentTime.getMinutes() + ":" + currentTime.getSeconds()
                 window.Application.OAAssist.WebNotify("这行内容由wps加载项主动送达给业务系统，可以任意自定义, 比如时间值:" + timeStr + "，次数：" + (++WebNotifycount), true)
             }
+            break
+        case "btnTranslateAll":
+            translateAllCellsToChinese();
+            break
+        case "btnTranslateSelect":
+            translateSelectedRange();
             break
         default:
             break
@@ -94,6 +100,10 @@ function GetImage(control) {
             return "images/2.svg"
         case "btnShowTaskPane":
             return "images/3.svg"
+        case "btnTranslateAll":
+            return "images/1.svg"
+        case "btnTranslateSelect":
+            return "images/2.svg"
         default:
             ;
     }
@@ -118,6 +128,10 @@ function OnGetEnabled(control) {
                 return bFlag
                 break
             }
+        case "btnTranslateAll":
+        case "btnTranslateSelect":
+            return true
+            break
         default:
             break
     }
@@ -142,7 +156,7 @@ function OnGetLabel(control){
             let bFlag = window.Application.PluginStorage.getItem("ApiEventFlag")
             return bFlag ? "清除新建文件事件" : "注册新建文件事件"
             break
-        }    
+        }
     }
     return ""
 }
