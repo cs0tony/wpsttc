@@ -133,7 +133,6 @@ async function translateAllCellsToChinese() {
                 skipCount++;
               }
             } catch (error) {
-              console.log(`翻译单元格 [${row}, ${col}] 失败: ${error}`);
               skipCount++;
             }
           } else {
@@ -152,7 +151,7 @@ async function translateAllCellsToChinese() {
     alert(`翻译完成！\n成功翻译: ${translateCount} 个单元格\n跳过: ${skipCount} 个单元格`);
   } catch (error) {
     alert(`发生错误: ${error.message || error}`);
-    console.log(error);
+    console.error(error);
   }
 }
 
@@ -217,7 +216,6 @@ async function translateSelectedRange() {
                 skipCount++;
               }
             } catch (error) {
-              console.log(`翻译单元格 [${row}, ${col}] 失败: ${error}`);
               skipCount++;
             }
           } else {
@@ -236,7 +234,7 @@ async function translateSelectedRange() {
     alert(`翻译完成！成功翻译: ${translateCount} 个单元格\n跳过: ${skipCount} 个单元格`);
   } catch (error) {
     alert(`发生错误: ${error.message || error}`);
-    console.log(error);
+    console.error(error);
   }
 }
 

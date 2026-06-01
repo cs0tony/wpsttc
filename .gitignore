@@ -34,3 +34,8 @@ selenium-debug.log
 *.local
 
 *.tsbuildinfo
+
+# wps output
+wps-addon-build
+wps-addon-build.zip
+wps-addon-publish
